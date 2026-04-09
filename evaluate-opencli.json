@@ -1,0 +1,87 @@
+{
+  "name": "evaluate",
+  "version": "1.0.0",
+  "description": "Universal content evaluation CLI with pluggable metrics",
+  "executable": "bin/evaluate.mjs",
+  "type": "node",
+  "capabilities": {
+    "json-output": true,
+    "stdin-input": true,
+    "file-input": true,
+    "batch-processing": true,
+    "langfuse-tracking": true,
+    "database-storage": true
+  },
+  "evaluators": {
+    "blog": {
+      "description": "Evaluate blog content using Zinsser writing principles",
+      "metrics": ["clarity", "clutter", "audience", "voice", "structure", "precision"],
+      "scoring": "0-10 scale with weighted average"
+    },
+    "email-llm": {
+      "description": "Evaluate cold email copywriting using Alex Hormozi principles",
+      "metrics": ["value_first", "personalization", "clarity", "offer_quality", "psychology", "deliverability"],
+      "scoring": "0-100 scale with weighted average",
+      "features": ["deliverability_prediction", "response_likelihood", "hormozi_score"]
+    },
+    "ad-copy": {
+      "description": "Evaluate advertising copy using proven frameworks (rule-based)",
+      "frameworks": ["AIDA", "PAS", "4Cs"],
+      "metrics": ["framework_compliance", "headline_strength", "emotional_triggers", "cta_effectiveness", "platform_optimization"],
+      "scoring": "0-100 scale with weighted average",
+      "features": ["framework_detection", "performance_prediction", "platform_optimization"]
+    },
+    "ad-copy-llm": {
+      "description": "Evaluate advertising copy using frameworks with AI analysis",
+      "frameworks": ["AIDA", "PAS", "4Cs", "hybrid"],
+      "metrics": ["framework_compliance", "headline_strength", "value_proposition", "emotional_triggers", "cta_effectiveness", "platform_optimization"],
+      "scoring": "0-100 scale with AI-weighted evaluation",
+      "features": ["deep_framework_analysis", "performance_prediction", "competitive_analysis", "ab_test_suggestions"],
+      "platforms": ["facebook", "google", "instagram", "linkedin"]
+    }
+  },
+  "commands": {
+    "evaluate blog": {
+      "description": "Evaluate blog content quality",
+      "usage": "evaluate blog [file] [--options]",
+      "examples": [
+        "cat article.md | evaluate blog",
+        "evaluate blog posts/*.md --compare",
+        "evaluate blog draft.md --save-trace --json"
+      ]
+    },
+    "evaluate email-llm": {
+      "description": "Evaluate cold email copywriting effectiveness",
+      "usage": "evaluate email-llm [file] [--options]",
+      "examples": [
+        "cat cold-email.txt | evaluate email-llm",
+        "evaluate email-llm email1.txt email2.txt --compare",
+        "evaluate email-llm outreach.txt --save-trace --json"
+      ]
+    },
+    "evaluate ad-copy": {
+      "description": "Evaluate advertising copy using proven frameworks",
+      "usage": "evaluate ad-copy [file] [--platform platform] [--options]",
+      "examples": [
+        "evaluate ad-copy facebook-ad.txt --platform facebook",
+        "cat google-ad.txt | evaluate ad-copy --platform google",
+        "evaluate ad-copy ad1.txt ad2.txt --compare --json"
+      ]
+    },
+    "evaluate ad-copy-llm": {
+      "description": "AI-powered advertising copy evaluation with performance predictions",
+      "usage": "evaluate ad-copy-llm [file] [--platform platform] [--options]",
+      "examples": [
+        "evaluate ad-copy-llm facebook-ad.txt --platform facebook",
+        "evaluate ad-copy-llm ad-variant-a.txt ad-variant-b.txt --compare",
+        "evaluate ad-copy-llm campaign.txt --save-trace --json --platform instagram"
+      ]
+    }
+  },
+  "integration": {
+    "blog-cli": "Integrates with blog CLI workflow for content evaluation",
+    "langfuse": "Tracks metrics to Langfuse for observability",
+    "supabase": "Stores evaluation results with trace IDs"
+  },
+  "tags": ["evaluation", "metrics", "quality", "content", "cli", "agent-friendly", "cold-email", "copywriting", "hormozi", "advertising", "ad-copy", "aida", "pas", "performance-prediction", "facebook-ads", "google-ads"]
+}
